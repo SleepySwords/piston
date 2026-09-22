@@ -55,7 +55,7 @@ data class GameSession(
 ) {
     suspend fun writeServerPacket(packet: ClientboundPacket) {
         writeLock.withLock {
-            logger.info { "Writing server packet $packet" }
+            logger.trace { "Writing server packet $packet" }
             try {
                 writeChannel.writeServerPacket(packet)
             } catch (io: IOException) {

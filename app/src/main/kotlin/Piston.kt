@@ -1,5 +1,6 @@
 package dev.sleepyswords.piston
 
+import dev.sleepyswords.piston.entity.EntityManagement
 import dev.sleepyswords.piston.event.EventBuffer
 import dev.sleepyswords.piston.event.EventBus
 import dev.sleepyswords.piston.network.TCPSystem
@@ -30,6 +31,8 @@ fun main() =
         val world = World(
             generator = NoiseGenerator3D(),
         )
+
+        val entityManager = EntityManagement()
 
         registerTCP(scheduler)
         scheduler.register(system = MOTDSystem())
