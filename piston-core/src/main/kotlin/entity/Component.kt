@@ -1,4 +1,3 @@
 package dev.sleepyswords.piston.entity
 
-interface Component {
-}
+interface Component
