@@ -10,6 +10,7 @@ import dev.sleepyswords.piston.system.MOTDSystem
 import dev.sleepyswords.piston.system.RedstonePlacementSystem
 import dev.sleepyswords.piston.system.Scheduler
 import dev.sleepyswords.piston.system.System
+import dev.sleepyswords.piston.system.player.PlayerSystem
 import dev.sleepyswords.piston.world.NoiseGenerator3D
 import dev.sleepyswords.piston.world.World
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -38,6 +39,7 @@ fun main() =
         scheduler.register(system = MOTDSystem())
         scheduler.register(system = ChunkManagementSystem(world))
         scheduler.register(system = RedstonePlacementSystem(world))
+        scheduler.register(system = PlayerSystem(entityManagement = entityManager))
 
         scheduler.start()
     }

@@ -7,7 +7,7 @@ import dev.sleepyswords.piston.system.ChunkManagementSystem
 import dev.sleepyswords.piston.system.Phase
 import dev.sleepyswords.piston.system.System
 
-class PlayerSystem(val entityManagement: EntityManagement) : System {
+class PlayerSystem(entityManagement: EntityManagement) : System {
     val playerJoinSystem = PlayerJoinSystem(entityManagement)
 
     override val runIn: Set<Phase>

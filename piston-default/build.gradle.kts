@@ -11,8 +11,12 @@ dependencies {
     // Apply the kotlinx bundle of dependencies from the version catalog (`gradle/libs.versions.toml`).
     implementation(libs.bundles.kotlinxEcosystem)
     implementation(project(":piston-core"))
-    testImplementation(kotlin("test"))
     implementation(kotlin("stdlib-jdk8"))
+
+    implementation("ch.qos.logback:logback-classic:1.5.32")
+    implementation("io.github.oshai:kotlin-logging-jvm:7.0.3")
+
+    testImplementation(kotlin("test"))
 }
 repositories {
     mavenCentral()
