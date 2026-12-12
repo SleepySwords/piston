@@ -1,5 +1,6 @@
 package dev.sleepyswords.piston.network
 
+import dev.sleepyswords.piston.entity.Entity
 import dev.sleepyswords.piston.event.EventBus
 import dev.sleepyswords.piston.network.handler.configuration.handleClientInformationPacket
 import dev.sleepyswords.piston.network.handler.configuration.handleFinishConfigurationPacket
@@ -52,6 +53,8 @@ data class GameSession(
     val writeLock: Mutex = Mutex(),
     var username: String? = null,
     var uuid: Uuid? = null,
+
+    var entity: Entity? = null,
 ) {
     suspend fun writeServerPacket(packet: ClientboundPacket) {
         writeLock.withLock {

@@ -3,7 +3,6 @@ package dev.sleepyswords.piston.network.packet.common.configuration
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ClientboundPacket
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeMCString
 import kotlinx.io.Sink
 
 class FinishConfigurationPacket :

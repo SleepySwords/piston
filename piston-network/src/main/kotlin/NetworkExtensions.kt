@@ -4,6 +4,7 @@ import dev.sleepyswords.piston.block.Face
 import dev.sleepyswords.piston.entity.Hand
 import dev.sleepyswords.piston.network.packet.clientbound.play.Position
 import dev.sleepyswords.piston.network.packet.clientbound.play.Rotation
+import dev.sleepyswords.piston.network.packet.clientbound.play.Vec3
 import dev.sleepyswords.piston.network.packet.clientbound.play.Velocity
 import dev.sleepyswords.piston.utility.BlockVertex
 import io.ktor.utils.io.ByteReadChannel
@@ -16,9 +17,13 @@ import kotlinx.io.readString
 import kotlinx.io.writeDouble
 import kotlinx.io.writeFloat
 import kotlinx.io.writeString
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.roundToLong
 import kotlin.uuid.Uuid
 
-object VarNum {
+object NetworkExtensions {
     const val SEGMENT_BITS: Int = 0x7F
     const val CONTINUE_BIT: Int = 0x80
 
@@ -188,4 +193,39 @@ object VarNum {
     }
 
     suspend fun ByteReadChannel.readVarInt(): Int = readVarInt { readByte() }
+
+    private val MAX_QUANTIZED_VALUE: Double = 32766.0;
+    private val CONTINUATION_FLAG: Long = 0x04L;
+    private val SCALE_BITS: Long = 0x03L;
+
+    fun pack(value: Double): Long {
+        return ((value * 0.5 + 0.5) * MAX_QUANTIZED_VALUE).roundToLong()
+    }
+
+    fun Sink.writeLpVec3(vec3: Vec3) {
+        val maxCoordinate: Double = max(
+            abs(vec3.x), max(abs(vec3.y), abs(vec3.z)));
+
+        // Checking for NaN values in our maxCoordinate
+        if (maxCoordinate.isNaN() || maxCoordinate < 1.0 / MAX_QUANTIZED_VALUE) {
+            writeByte(0);
+        } else {
+            val scaleFactor: Long = ceil(maxCoordinate).toLong();
+            val needContinuation: Boolean = (scaleFactor and SCALE_BITS) != scaleFactor;
+
+            val packedScale = if (needContinuation) scaleFactor and SCALE_BITS or CONTINUATION_FLAG else scaleFactor
+            val packedX: Long = pack(value = vec3.x / scaleFactor) shl 3;
+            val packedY: Long = pack(value = vec3.y / scaleFactor) shl 18;
+            val packedZ: Long = pack(value = vec3.z / scaleFactor) shl 33;
+            val packed = packedZ or packedY or packedX or packedScale;
+
+            writeByte(packed.toByte());
+            writeByte((packed shr 8).toByte());
+            writeInt((packed shr 16).toInt());
+            if (needContinuation) {
+                writeVarInt((scaleFactor shr 2).toInt());
+            }
+        }
+    }
+
 }

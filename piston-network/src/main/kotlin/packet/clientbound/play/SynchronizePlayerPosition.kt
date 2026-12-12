@@ -1,23 +1,21 @@
 package dev.sleepyswords.piston.network.packet.clientbound.play
 
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writePosition
-import dev.sleepyswords.piston.network.VarNum.writeRotation
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
-import dev.sleepyswords.piston.network.VarNum.writeVelocity
+import dev.sleepyswords.piston.network.NetworkExtensions.writePosition
+import dev.sleepyswords.piston.network.NetworkExtensions.writeRotation
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVelocity
 import kotlinx.io.Sink
 
-data class Position(
+data class Vec3 (
+
     var x: Double = 0.0,
     var y: Double = 0.0,
     var z: Double = 0.0,
 )
 
-data class Velocity(
-    var x: Double = 0.0,
-    var y: Double = 0.0,
-    var z: Double = 0.0,
-)
+typealias Position = Vec3
+typealias Velocity = Vec3
 
 data class Rotation(
     var yaw: Float = 0.0f,

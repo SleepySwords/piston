@@ -2,7 +2,7 @@ package dev.sleepyswords.piston.network.packet.serverbound.configuration
 
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.readMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.readMCString
 
 data class ClientInformationPacket(
     val locale: String,

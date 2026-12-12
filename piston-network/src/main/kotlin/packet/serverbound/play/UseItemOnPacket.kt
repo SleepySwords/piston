@@ -4,10 +4,10 @@ import dev.sleepyswords.piston.block.Face
 import dev.sleepyswords.piston.entity.Hand
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.readFace
-import dev.sleepyswords.piston.network.VarNum.readHand
-import dev.sleepyswords.piston.network.VarNum.readPosition
-import dev.sleepyswords.piston.network.VarNum.readVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.readFace
+import dev.sleepyswords.piston.network.NetworkExtensions.readHand
+import dev.sleepyswords.piston.network.NetworkExtensions.readPosition
+import dev.sleepyswords.piston.network.NetworkExtensions.readVarInt
 import dev.sleepyswords.piston.utility.BlockVertex
 import kotlinx.io.readFloat
 

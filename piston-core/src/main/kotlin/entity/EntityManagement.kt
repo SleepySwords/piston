@@ -14,7 +14,7 @@ class EntityManagement {
 
     val entityIndex: MutableMap<Entity, Record> = mutableMapOf()
     private val archetypes: MutableMap<BitSet, Archetype> = mutableMapOf()
-    private var entityID: Long = 0
+    private var entityID: Int = 0
 
     val componentIDs: MutableMap<KClass<*>, Int> = mutableMapOf()
     private var componentID: Int = 0

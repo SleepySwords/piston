@@ -1,8 +1,8 @@
 package dev.sleepyswords.piston.network.packet.clientbound.play
 
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeBlockVertex
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.writeBlockVertex
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVarInt
 import dev.sleepyswords.piston.utility.BlockVertex
 import kotlinx.io.Sink
 

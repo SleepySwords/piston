@@ -2,9 +2,8 @@ package dev.sleepyswords.piston.network.packet.serverbound.handshake
 
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.readMCString
-import dev.sleepyswords.piston.network.VarNum.readVarInt
-import kotlinx.io.readString
+import dev.sleepyswords.piston.network.NetworkExtensions.readMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.readVarInt
 import kotlinx.io.readUShort
 
 data class HandshakePacket(

@@ -3,9 +3,9 @@ package dev.sleepyswords.piston.network.packet.clientbound.configuration
 import dev.sleepyswords.nbt.Nbt
 import dev.sleepyswords.nbt.encodeNbtCompoundTag
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeBoolean
-import dev.sleepyswords.piston.network.VarNum.writeMCString
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.writeBoolean
+import dev.sleepyswords.piston.network.NetworkExtensions.writeMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVarInt
 import kotlinx.io.Sink
 
 class RegistryDataPacket(

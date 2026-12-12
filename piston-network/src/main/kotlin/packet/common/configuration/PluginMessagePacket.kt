@@ -3,8 +3,8 @@ package dev.sleepyswords.piston.network.packet.common.configuration
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ClientboundPacket
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.readMCString
-import dev.sleepyswords.piston.network.VarNum.writeMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.readMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.writeMCString
 import kotlinx.io.Sink
 
 data class PluginMessagePacket(

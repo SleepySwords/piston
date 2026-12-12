@@ -1,9 +1,9 @@
 package dev.sleepyswords.piston.network.packet.clientbound.login
 
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeMCString
-import dev.sleepyswords.piston.network.VarNum.writeUuid
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.writeMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.writeUuid
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVarInt
 import kotlinx.io.Sink
 import kotlin.uuid.Uuid
 

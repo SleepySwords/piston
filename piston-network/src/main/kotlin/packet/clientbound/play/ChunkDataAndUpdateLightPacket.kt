@@ -1,7 +1,7 @@
 package dev.sleepyswords.piston.network.packet.clientbound.play
 
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVarInt
 import dev.sleepyswords.piston.utility.BitSet
 import dev.sleepyswords.piston.utility.ChunkVertex
 import dev.sleepyswords.piston.world.Chunk

@@ -3,7 +3,7 @@ package dev.sleepyswords.piston.network.packet.clientbound.play
 import dev.sleepyswords.nbt.Nbt
 import dev.sleepyswords.nbt.encodeNbtCompoundTag
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeBoolean
+import dev.sleepyswords.piston.network.NetworkExtensions.writeBoolean
 import kotlinx.io.Sink
 
 class SystemChatMessage(

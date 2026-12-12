@@ -2,8 +2,8 @@ package dev.sleepyswords.piston.network.packet.serverbound.login
 
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.readMCString
-import dev.sleepyswords.piston.network.VarNum.readUuid
+import dev.sleepyswords.piston.network.NetworkExtensions.readMCString
+import dev.sleepyswords.piston.network.NetworkExtensions.readUuid
 import kotlin.uuid.Uuid
 
 data class LoginStartPacket(

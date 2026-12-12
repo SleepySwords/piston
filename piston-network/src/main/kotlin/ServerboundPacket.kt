@@ -1,6 +1,6 @@
 package dev.sleepyswords.piston.network
 
-import dev.sleepyswords.piston.network.VarNum.readVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.readVarInt
 import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.readPacket
 import kotlinx.io.Source

@@ -1,10 +1,6 @@
 package dev.sleepyswords.piston.network.packet.clientbound.play
 
 import dev.sleepyswords.piston.network.ClientboundPacket
-import dev.sleepyswords.piston.network.VarNum.writeBlockVertex
-import dev.sleepyswords.piston.network.VarNum.writeBoolean
-import dev.sleepyswords.piston.network.VarNum.writeMCString
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
 import kotlinx.io.Sink
 import kotlinx.io.writeFloat
 import kotlinx.io.writeUByte

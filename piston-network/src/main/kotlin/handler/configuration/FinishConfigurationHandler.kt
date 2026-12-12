@@ -1,5 +1,6 @@
 package dev.sleepyswords.piston.network.handler.configuration
 
+import dev.sleepyswords.piston.entity.Entity
 import dev.sleepyswords.piston.event.EventBus
 import dev.sleepyswords.piston.event.PlayerLoginEvent
 import dev.sleepyswords.piston.network.GameSession
@@ -16,6 +17,8 @@ import dev.sleepyswords.piston.network.packet.clientbound.play.SynchronizePlayer
 import dev.sleepyswords.piston.network.packet.clientbound.play.Velocity
 import dev.sleepyswords.piston.network.packet.common.configuration.FinishConfigurationPacket
 import dev.sleepyswords.piston.utility.ChunkVertex
+import dev.sleepyswords.piston.world.Chunk
+import kotlinx.coroutines.CompletableDeferred
 
 suspend fun handleFinishConfigurationPacket(
     packet: FinishConfigurationPacket,
@@ -24,9 +27,21 @@ suspend fun handleFinishConfigurationPacket(
 ) {
     session.gameState = GameState.PLAY
 
+    val entityChannel = CompletableDeferred<Entity>()
+    eventBus.emitServerBound(
+        event = PlayerLoginEvent(
+            playerName = session.username!!,
+            uuid = session.uuid!!,
+            channel = entityChannel,
+        )
+    )
+
+    val entity = entityChannel.await()
+    session.entity = entity
+
     session.writeServerPacket(
         LoginPacket(
-            entityID = 0,
+            entityID = entity.entityID,
             isHardcore = false,
             dimensionNames = listOf(),
             maxPlayers = 10,
@@ -49,15 +64,13 @@ suspend fun handleFinishConfigurationPacket(
         ),
     )
 
-    eventBus.emitServerBound(PlayerLoginEvent(session.username!!, session.uuid!!))
-
     session.writeServerPacket(
         SynchronizePlayerPosition(
-            0,
+            teleportID = 0,
             Position(0.0, 400.0, 0.0),
             Velocity(),
             Rotation(),
-            0,
+            teleportFlags = 0,
         ),
     )
 

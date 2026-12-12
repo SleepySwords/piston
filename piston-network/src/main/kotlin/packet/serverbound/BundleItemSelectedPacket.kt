@@ -2,7 +2,7 @@ package dev.sleepyswords.piston.network.packet.serverbound
 
 import dev.sleepyswords.piston.network.ClientPacketDecoder
 import dev.sleepyswords.piston.network.ServerboundPacket
-import dev.sleepyswords.piston.network.VarNum.readVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.readVarInt
 
 data class BundleItemSelectedPacket(
     val slotOfBundle: Int,

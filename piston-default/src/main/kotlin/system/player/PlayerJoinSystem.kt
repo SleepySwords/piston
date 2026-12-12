@@ -18,6 +18,9 @@ class PlayerJoinSystem(val entityManagement: EntityManagement) : System {
                     username = playerLogin.playerName
                 )
             )
+
+            playerLogin.channel.complete(value = entity)
+
             logger.debug { entityManagement.getComponent<PlayerComponent>(entity) }
         }
     }

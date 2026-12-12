@@ -1,13 +1,11 @@
 package dev.sleepyswords.piston.network
 
-import dev.sleepyswords.piston.network.VarNum.writeVarInt
+import dev.sleepyswords.piston.network.NetworkExtensions.writeVarInt
 import io.ktor.utils.io.ByteWriteChannel
 import io.ktor.utils.io.core.buildPacket
 import io.ktor.utils.io.core.remaining
 import io.ktor.utils.io.writePacket
-import kotlinx.io.Buffer
 import kotlinx.io.Sink
-import java.io.ByteArrayOutputStream
 
 // FIXME: Maybe make this a separate deserialiser like kotlinx serialisation
 interface ClientboundPacket {
